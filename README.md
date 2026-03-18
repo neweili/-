@@ -50,13 +50,13 @@
 
 直接打开下面文件即可运行：
 
-- [index.html](d:\claudecode_project\demo4\index.html)
+- [index.html](.\index.html)
 
 ## 项目文件
 
-- [index.html](d:\claudecode_project\demo4\index.html)：页面结构
-- [styles.css](d:\claudecode_project\demo4\styles.css)：界面样式与动画
-- [script.js](d:\claudecode_project\demo4\script.js)：关卡生成、交互逻辑、通关与失败流程
+- [index.html](.\index.html)：页面结构
+- [styles.css](.\styles.css)：界面样式与动画
+- [script.js](.\script.js)：关卡生成、交互逻辑、通关与失败流程
 
 ## 当前特性
 
