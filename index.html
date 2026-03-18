@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>找牛</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&family=Noto+Sans+SC:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Level Puzzle</p>
+        <h1>找牛</h1>
+        <p class="subtitle">
+          棋盘上没有数字，提示来自连续颜色区域。首头已知牛不参与颜色分区，其余每一片同色连通区域里恰好有 1 头牛，再结合行列和邻格排他规则，把剩下的牛找出来。
+        </p>
+      </div>
+      <div class="hero-card">
+        <div class="level-badge">
+          <strong id="levelTitle">第 1 关</strong>
+          <span id="levelSubtitle">4 x 4 入门局</span>
+        </div>
+        <div class="stat">
+          <span>棋盘</span>
+          <strong id="boardSizeLabel">4 x 4</strong>
+        </div>
+        <div class="stat">
+          <span>总牛数</span>
+          <strong id="cowCountLabel">4</strong>
+        </div>
+        <div class="stat">
+          <span>已确认</span>
+          <strong id="markedCountLabel">1</strong>
+        </div>
+        <div class="stat stat-lives">
+          <span>机会</span>
+          <strong id="livesLabel" aria-label="剩余机会">❤️❤️❤️</strong>
+        </div>
+        <div class="button-row">
+          <button id="newGameButton" class="primary-button" type="button">重开本关</button>
+          <button id="nextLevelButton" class="secondary-button" type="button" disabled>下一关</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="game-layout">
+      <section class="board-panel">
+        <div class="toolbar">
+          <div class="status-wrap">
+            <span class="status-pill" id="statusText">第 1 关开始。首头已知牛不参与颜色区域，其余每个连续颜色区域里恰好有 1 头牛。</span>
+          </div>
+        </div>
+
+        <div class="legend">
+          <span><i class="legend-box region"></i>同色连通区</span>
+          <span><i class="legend-box flagged"></i>已确认是牛</span>
+          <span><i class="legend-box excluded"></i>这里没有牛</span>
+        </div>
+
+        <div id="board" class="board" aria-label="找牛棋盘"></div>
+      </section>
+
+      <aside class="rules-panel">
+        <section class="rule-card">
+          <h2>交互</h2>
+          <ul>
+            <li>单击格子：留下“这里没有牛”的记号。</li>
+            <li>双击格子：确认“这里就是牛”。</li>
+            <li>双击错了只提示错误，不会出现额外数字。</li>
+          </ul>
+        </section>
+
+        <section class="rule-card">
+          <h2>规则</h2>
+          <ul>
+            <li>开局会直接给出首头牛的位置，这头已知牛不参与颜色区域。</li>
+            <li>每个连续颜色区域中，恰好有 1 头牛。</li>
+            <li>一头牛的周围 8 格、横向整行、纵向整列，都不会再有其他牛。</li>
+            <li>每关都只保留“按当前规则能唯一推出”的布局。</li>
+          </ul>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <div id="completionModal" class="completion-modal" hidden>
+    <div id="celebrationLayer" class="celebration-layer" aria-hidden="true"></div>
+    <div class="completion-dialog" role="dialog" aria-modal="true" aria-labelledby="completionTitle">
+      <button id="completionClose" class="completion-close" type="button" aria-label="关闭">×</button>
+      <p class="completion-tag">Level Clear</p>
+      <h2 id="completionTitle">第 1 关 完成</h2>
+      <p id="completionMessage">这一关已经清掉了，准备进入下一关。</p>
+      <button id="completionAction" class="primary-button" type="button">继续下一关</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
